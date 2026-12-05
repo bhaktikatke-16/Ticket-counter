@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Ticket Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DATA STRUCTURES & ALGORITHMS</p>
+        <h1>🎟️ DSA Ticket Counter</h1>
+        <p class="subtitle">Answer fast. Keep the queue happy. Sell every ticket!</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>❤️ Lives</span><strong id="lives">❤️❤️❤️</strong></div>
+        <div class="stat"><span>⭐ Score</span><strong id="score">0</strong></div>
+        <div class="stat"><span>🎫 Tickets sold</span><strong id="tickets">0</strong></div>
+      </div>
+    </header>
+
+    <section class="counter-scene">
+      <div class="scene-label"><span>THEATRE QUEUE</span><span id="queueCount">0 customers waiting</span></div>
+      <div class="queue-area" id="queueArea">
+        <div class="counter">
+          <div class="counter-sign">TICKET<br>COUNTER</div>
+          <div class="counter-window"></div>
+          <div class="counter-base"></div>
+        </div>
+        <div class="queue-track" id="queueTrack"></div>
+      </div>
+      <div class="legend"><span>🟢 Calm</span><span>🟠 Getting angry</span><span>🔴 About to leave</span></div>
+    </section>
+
+    <section class="play-area">
+      <div class="question-panel">
+        <div class="panel-heading"><span>💬 CUSTOMER QUESTION</span><span id="questionNumber">Question 1</span></div>
+        <div id="questionContent" class="question-content">
+          <p class="welcome">Your customers are ready! Start the game to begin the queue.</p>
+        </div>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite">You have 3 lives. Don't keep customers waiting!</p>
+      </div>
+      <aside class="side-panel">
+        <h2>How to play</h2>
+        <ol>
+          <li>Customers join at the rear using <b>ENQUEUE</b>.</li>
+          <li>Serve the first customer using <b>DEQUEUE</b> (FIFO).</li>
+          <li>Choose the correct DSA answer to sell a ticket.</li>
+          <li>Wrong answers increase anger. Time increases it too!</li>
+        </ol>
+        <div class="queue-code">
+          <span>QUEUE (FIFO)</span>
+          <code id="queueVisual">FRONT → [ ] → REAR</code>
+        </div>
+        <button id="startBtn" class="primary-btn">▶ Start Game</button>
+      </aside>
+    </section>
+    <footer>DSA Activity Project · Queue • Array • FIFO</footer>
+  </main>
+
+  <div class="overlay hidden" id="endOverlay">
+    <div class="end-card">
+      <div id="endEmoji" class="end-emoji">🎉</div>
+      <h2 id="endTitle">You Win!</h2>
+      <p id="endMessage">All customers have been served.</p>
+      <div class="final-stats">
+        <div><span>Tickets sold</span><b id="finalTickets">0</b></div>
+        <div><span>Lives left</span><b id="finalLives">3</b></div>
+        <div><span>Total score</span><b id="finalScore">0</b></div>
+      </div>
+      <button id="restartBtn" class="primary-btn">↻ Play Again</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
